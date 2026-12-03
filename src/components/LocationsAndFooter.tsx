@@ -6,6 +6,7 @@ import { formatStudioTime } from '../utils/studioLogic';
 interface LocationsAndFooterProps {
   onSelectDivision: (division: StudioDivision) => void;
   onOpenConsultation: () => void;
+  onNavigate?: (path: string) => void;
 }
 
 export function LocationsAndFooter({

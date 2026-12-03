@@ -4,12 +4,14 @@ import { HERO_DATA } from '../data/abhisargaData';
 
 interface EntranceOverlayProps {
   onComplete?: () => void;
+  skip?: boolean;
 }
 
 const BRAND_LETTERS = Array.from('ABHISARGA');
 
-export function EntranceOverlay({ onComplete }: EntranceOverlayProps) {
+export function EntranceOverlay({ onComplete, skip = false }: EntranceOverlayProps) {
   const [visible, setVisible] = useState<boolean>(() => {
+    if (skip) return false;
     if (typeof window === 'undefined') return false;
     const params = new URLSearchParams(window.location.search);
     if (params.get('autostart') === '1') return false;

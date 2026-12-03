@@ -3,6 +3,7 @@ import { Menu, Plus, X } from 'lucide-react';
 
 interface NavbarProps {
   onOpenConsultation: () => void;
+  onNavigate?: (path: string) => void;
 }
 
 const NAV_LINKS = [
@@ -13,7 +14,7 @@ const NAV_LINKS = [
   { label: 'Studio', href: '#locations' },
 ];
 
-export function Navbar({ onOpenConsultation }: NavbarProps) {
+export function Navbar({ onOpenConsultation, onNavigate }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -37,7 +38,13 @@ export function Navbar({ onOpenConsultation }: NavbarProps) {
       <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-8 px-6 py-4 lg:px-12">
         {/* Zone 1: Single-element Brand Wordmark */}
         <a
-          href="#top"
+          href={onNavigate ? '/' : '#top'}
+          onClick={(e) => {
+            if (onNavigate) {
+              e.preventDefault();
+              onNavigate('/');
+            }
+          }}
           className="font-display text-base font-bold tracking-[0.22em] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
         >
           ABHISARGA
