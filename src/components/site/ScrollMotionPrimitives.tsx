@@ -10,6 +10,7 @@ interface ParallaxFrameProps {
   yRange?: [number, number];
   overlay?: ReactNode;
   fallbackTitle?: string;
+  preserveAspect?: boolean;
 }
 
 export function ParallaxFrame({
@@ -21,6 +22,7 @@ export function ParallaxFrame({
   yRange = [-14, 14],
   overlay,
   fallbackTitle,
+  preserveAspect = false,
 }: ParallaxFrameProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
@@ -32,6 +34,42 @@ export function ParallaxFrame({
 
   const y = useTransform(scrollYProgress, [0, 1], yRange);
   const scale = useTransform(scrollYProgress, [0, 0.65, 1], [zoomRange[0], zoomRange[1], zoomRange[1]]);
+
+  if (preserveAspect) {
+    return (
+      <div ref={containerRef} className={`relative py-2 ${className}`}>
+        {!failed ? (
+          <motion.div style={{ y }} className="relative will-change-transform">
+            <motion.div
+              initial={{ opacity: 0, y: 24, scale: 0.975 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.78, ease: [0.16, 1, 0.3, 1] }}
+              className="will-change-transform"
+            >
+              <img
+                src={src}
+                alt={alt}
+                referrerPolicy="no-referrer"
+                onError={() => setFailed(true)}
+                className="block h-auto w-full object-contain"
+              />
+              {overlay}
+            </motion.div>
+          </motion.div>
+        ) : (
+          <div className="flex min-h-[280px] w-full flex-col items-center justify-center bg-[#232120] p-8 text-center text-[#E0E0E0]">
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-[#E0E0E0]/60">
+              ABHISARGA ARCHIVE
+            </span>
+            <p className="mt-2 font-display text-xl font-bold uppercase tracking-tight">
+              {fallbackTitle ?? alt}
+            </p>
+          </div>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div

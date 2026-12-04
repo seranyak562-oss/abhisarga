@@ -263,7 +263,7 @@ export const SCOPE_PILLARS: ScopePillar[] = [
       'Masterpieces in steel and concrete shaped through digital design, climate-conscious daylighting, and structural rigor built beyond benchmarks.',
     route: '/architecture',
     image:
-      'https://cdn.prod.website-files.com/6943babac483cf456001ae48/6953b8f66dc8ff20e759a9bb_architecture%20main.jpg',
+      'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&q=90&w=2400',
     metrics: ['Digital Structural Modeling', 'Grade-A Engineering', 'Master Planning'],
   },
   {

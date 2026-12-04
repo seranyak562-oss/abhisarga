@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { PROJECT_DOSSIERS } from '../data/abhisargaSiteData';
 import { ParallaxFrame } from '../components/site/ScrollMotionPrimitives';
 
@@ -29,46 +30,94 @@ export function ProjectDetailPage({
     'Architecture & Design': '/architecture',
   };
   const parentRoute = divisionRouteMap[project.division] ?? '/projects';
+  const isConstructionSketch = project.division === 'Construction';
 
   return (
     <div className="bg-[#E0E0E0] text-[#2D2A2A]">
-      {/* 1. Fullscreen Architectural Hero */}
-      <section className="relative flex min-h-[78vh] max-h-[775px] flex-col justify-end overflow-hidden bg-[#121211] text-white">
-        <img
-          src={project.heroImage}
-          alt={project.heroAlt}
-          referrerPolicy="no-referrer"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/55" />
+      {/* 1. Architectural Hero (Complete uncropped plate for Construction sketches) */}
+      {isConstructionSketch ? (
+        <section className="bg-[#121211] text-white">
+          <div className="mx-auto w-full max-w-[1440px] px-6 pb-10 pt-28 lg:px-12">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/20 pb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-white/80">
+              <a
+                href={parentRoute}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(parentRoute);
+                }}
+                className="inline-flex items-center gap-2 hover:text-white"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Back to {project.division}</span>
+              </a>
+              <span>{project.status}</span>
+            </div>
 
-        <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 pb-14 pt-28 lg:px-12">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/20 pb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-white/80">
-            <a
-              href={parentRoute}
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate(parentRoute);
-              }}
-              className="inline-flex items-center gap-2 hover:text-white"
+            <h1
+              className="mt-6 font-display font-extrabold uppercase tracking-[-0.03em] text-white"
+              style={{ fontSize: 'clamp(2.15rem, 6.5vw, 5.75rem)', lineHeight: 0.94 }}
             >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Back to {project.division}</span>
-            </a>
-            <span>{project.status}</span>
+              {project.title}
+            </h1>
+            <p className="mt-4 max-w-2xl font-sans text-base leading-relaxed text-white/85 sm:text-lg">
+              {project.summary}
+            </p>
           </div>
 
-          <h1
-            className="mt-6 font-display font-extrabold uppercase tracking-[-0.03em] text-white"
-            style={{ fontSize: 'clamp(2.75rem, 7vw, 6.5rem)', lineHeight: 0.94 }}
-          >
-            {project.title}
-          </h1>
-          <p className="mt-4 max-w-2xl font-sans text-base leading-relaxed text-white/85 sm:text-lg">
-            {project.summary}
-          </p>
-        </div>
-      </section>
+          <div className="w-full border-y border-[#2D2A2A]/10 bg-[#F4F4F2] px-4 py-8 sm:px-6 sm:py-12 lg:px-12 lg:py-16">
+            <motion.div
+              initial={{ opacity: 0, y: 18, scale: 0.985 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+              className="mx-auto max-w-[1440px]"
+            >
+              <img
+                src={project.heroImage}
+                alt={project.heroAlt}
+                referrerPolicy="no-referrer"
+                className="block h-auto w-full object-contain"
+              />
+            </motion.div>
+          </div>
+        </section>
+      ) : (
+        <section className="relative flex min-h-[78vh] max-h-[775px] flex-col justify-end overflow-hidden bg-[#121211] text-white">
+          <img
+            src={project.heroImage}
+            alt={project.heroAlt}
+            referrerPolicy="no-referrer"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/55" />
+
+          <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 pb-14 pt-28 lg:px-12">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/20 pb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-white/80">
+              <a
+                href={parentRoute}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(parentRoute);
+                }}
+                className="inline-flex items-center gap-2 hover:text-white"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Back to {project.division}</span>
+              </a>
+              <span>{project.status}</span>
+            </div>
+
+            <h1
+              className="mt-6 font-display font-extrabold uppercase tracking-[-0.03em] text-white"
+              style={{ fontSize: 'clamp(2.75rem, 7vw, 6.5rem)', lineHeight: 0.94 }}
+            >
+              {project.title}
+            </h1>
+            <p className="mt-4 max-w-2xl font-sans text-base leading-relaxed text-white/85 sm:text-lg">
+              {project.summary}
+            </p>
+          </div>
+        </section>
+      )}
 
       {/* 2. YoDezeen Architectural Info Strip */}
       <section className="border-b border-[#2D2A2A]/15 bg-[#E0E0E0] px-6 py-12 lg:px-12">
@@ -141,14 +190,17 @@ export function ProjectDetailPage({
                 </div>
 
                 <div className={`lg:col-span-6 ${reverse ? 'lg:order-1' : ''}`}>
-                  <ParallaxFrame
-                    src={chapter.image}
-                    alt={chapter.alt}
-                    aspectClass="aspect-[4/3]"
-                    yRange={[-14, 14]}
-                    zoomRange={[1.04, 1.0]}
-                    fallbackTitle={chapter.title}
-                  />
+                  <div className={isConstructionSketch ? 'border border-[#2D2A2A]/10 bg-[#F4F4F2] p-4 sm:p-6' : ''}>
+                    <ParallaxFrame
+                      src={chapter.image}
+                      alt={chapter.alt}
+                      preserveAspect={isConstructionSketch}
+                      aspectClass="aspect-[4/3]"
+                      yRange={[-14, 14]}
+                      zoomRange={[1.04, 1.0]}
+                      fallbackTitle={chapter.title}
+                    />
+                  </div>
                 </div>
               </div>
             );
@@ -232,13 +284,35 @@ export function ProjectDetailPage({
             </div>
           </div>
 
-          <div className="mt-8 max-w-4xl overflow-hidden bg-[#222120]">
-            <img
-              src={currentSlide.image}
-              alt={currentSlide.caption}
-              referrerPolicy="no-referrer"
-              className="aspect-[4/3] w-full object-cover"
-            />
+          <div
+            className={`mt-8 max-w-4xl ${
+              isConstructionSketch
+                ? 'border border-white/15 bg-[#F4F4F2] p-4 sm:p-8'
+                : 'overflow-hidden bg-[#222120]'
+            }`}
+          >
+            {isConstructionSketch ? (
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={currentSlide.image}
+                  src={currentSlide.image}
+                  alt={currentSlide.caption}
+                  referrerPolicy="no-referrer"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  className="block h-auto w-full object-contain"
+                />
+              </AnimatePresence>
+            ) : (
+              <img
+                src={currentSlide.image}
+                alt={currentSlide.caption}
+                referrerPolicy="no-referrer"
+                className="aspect-[4/3] w-full object-cover"
+              />
+            )}
           </div>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-white/75">
             <span>{currentSlide.caption}</span>

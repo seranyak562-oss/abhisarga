@@ -80,6 +80,8 @@ export function HomePage({ onNavigate, onOpenInquiry }: HomePageProps) {
   const currentSlide = HERO_LANDMARKS[activeSlideIdx];
   const activeScope = SCOPE_PILLARS.find((p) => p.id === activeScopeId) ?? SCOPE_PILLARS[0];
   const currentPinned = PROJECT_DOSSIERS[pinnedIdx];
+  const currentPinnedHero =
+    HERO_LANDMARKS.find((h) => h.slug === currentPinned.slug)?.image ?? currentPinned.heroImage;
 
   const handleInquirySubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -251,54 +253,61 @@ export function HomePage({ onNavigate, onOpenInquiry }: HomePageProps) {
         </div>
       </section>
 
-      {/* 3. YoDezeen 50/50 Asymmetrical Editorial Split — Who We Are */}
-      <section className="grid grid-cols-1 border-t border-[#2D2A2A]/12 bg-[#E0E0E0] lg:grid-cols-2">
-        <ParallaxFrame
-          src="https://cdn.prod.website-files.com/6943babac483cf456001ae48/6953b8f66dc8ff20e759a9bb_architecture%20main.jpg"
-          alt="Abhisarga architectural elevation and masterplan study"
-          aspectClass="aspect-[4/3] lg:aspect-auto lg:min-h-[680px]"
-          fallbackTitle="Abhisarga Studio"
-        />
+      {/* 3. YoDezeen Clean Editorial Split — Who We Are */}
+      <section className="border-t border-[#2D2A2A]/12 bg-[#E0E0E0] px-6 py-20 lg:px-12 lg:py-28">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-6">
+            <div className="border border-[#2D2A2A]/10 bg-[#F4F4F2] p-3 sm:p-5">
+              <ParallaxFrame
+                src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=90&w=2400"
+                alt="Abhisarga architectural elevation and masterplan study"
+                preserveAspect
+                yRange={[-14, 14]}
+                fallbackTitle="Abhisarga Studio"
+              />
+            </div>
+          </div>
 
-        <div className="flex flex-col justify-center px-6 py-20 sm:px-12 lg:px-20 lg:py-28">
-          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#2D2A2A]/60">
-            01 · {HOME_CONTENT.whoWeAreKicker}
-          </span>
-          <h2
-            className="mt-5 font-display font-bold uppercase tracking-[-0.025em] text-[#2D2A2A] text-balance"
-            style={{ fontSize: 'clamp(1.85rem, 3.2vw, 3rem)', lineHeight: 1.08 }}
-          >
-            {HOME_CONTENT.whoWeAreHeadline}
-          </h2>
-          <p className="mt-6 max-w-lg font-sans text-base leading-relaxed text-[#2D2A2A]/80">
-            {HOME_CONTENT.whoWeAreBody}
-          </p>
-          <p className="mt-4 max-w-lg font-sans text-sm leading-relaxed text-[#2D2A2A]/70">
-            {HOME_CONTENT.scopeHeadline}
-          </p>
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <a
-              href="/projects"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/projects');
-              }}
-              className="inline-flex items-center gap-3 bg-[#2D2A2A] px-6 py-3 font-mono text-xs uppercase tracking-[0.16em] text-[#E0E0E0] transition-colors hover:bg-[#141414]"
+          <div className="lg:col-span-6 flex flex-col justify-center lg:pl-4">
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#2D2A2A]/60">
+              01 · {HOME_CONTENT.whoWeAreKicker}
+            </span>
+            <h2
+              className="mt-5 font-display font-bold uppercase tracking-[-0.025em] text-[#2D2A2A] text-balance"
+              style={{ fontSize: 'clamp(1.85rem, 3.2vw, 3rem)', lineHeight: 1.08 }}
             >
-              <span>View All Projects</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-            <a
-              href="/design"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/design');
-              }}
-              className="inline-flex items-center gap-2 border border-[#2D2A2A]/30 px-6 py-3 font-mono text-xs uppercase tracking-[0.16em] text-[#2D2A2A] transition-colors hover:bg-[#2D2A2A] hover:text-[#E0E0E0]"
-            >
-              <span>Explore Design Studio</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </a>
+              {HOME_CONTENT.whoWeAreHeadline}
+            </h2>
+            <p className="mt-6 max-w-lg font-sans text-base leading-relaxed text-[#2D2A2A]/80">
+              {HOME_CONTENT.whoWeAreBody}
+            </p>
+            <p className="mt-4 max-w-lg font-sans text-sm leading-relaxed text-[#2D2A2A]/70">
+              {HOME_CONTENT.scopeHeadline}
+            </p>
+            <div className="mt-10 flex flex-wrap items-center gap-4">
+              <a
+                href="/projects"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/projects');
+                }}
+                className="inline-flex items-center gap-3 bg-[#2D2A2A] px-6 py-3 font-mono text-xs uppercase tracking-[0.16em] text-[#E0E0E0] transition-colors hover:bg-[#141414]"
+              >
+                <span>View All Projects</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+              <a
+                href="/design"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/design');
+                }}
+                className="inline-flex items-center gap-2 border border-[#2D2A2A]/30 px-6 py-3 font-mono text-xs uppercase tracking-[0.16em] text-[#2D2A2A] transition-colors hover:bg-[#2D2A2A] hover:text-[#E0E0E0]"
+              >
+                <span>Explore Design Studio</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -314,7 +323,7 @@ export function HomePage({ onNavigate, onOpenInquiry }: HomePageProps) {
             <AnimatePresence mode="sync">
               <motion.img
                 key={currentPinned.slug}
-                src={currentPinned.heroImage}
+                src={currentPinnedHero}
                 alt={currentPinned.heroAlt}
                 referrerPolicy="no-referrer"
                 initial={{ opacity: 0, scale: 1.03 }}
